@@ -9,9 +9,15 @@ class Solution {
             return;
         }
 
+        HashSet<Integer> set = new HashSet<>();
+
         for(int i=index; i<candidate.length; i++){
 
-            if(i > index && candidate[i] == candidate[i-1]) continue;
+            // if(i > index && candidate[i] == candidate[i-1]) continue;
+
+            if(set.contains(candidate[i])) continue;
+
+            set.add(candidate[i]);
 
             if(cursum + candidate[i] > target) break;
 
